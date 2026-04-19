@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Links</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0d0f;
+    --surface: #141417;
+    --surface2: #1c1c21;
+    --border: rgba(255,255,255,0.07);
+    --border-hover: rgba(255,255,255,0.15);
+    --text: #e8e8ec;
+    --muted: #6b6b78;
+    --accent: #c8ff00;
+    --mono: 'Share Tech Mono', monospace;
+    --sans: 'DM Sans', sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { background: var(--bg); color: var(--text); font-family: var(--sans); }
+
+  body {
+    min-height: 100vh;
+    background:
+      radial-gradient(ellipse 60% 40% at 80% 10%, rgba(200,255,0,0.04) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 30% at 10% 80%, rgba(0,180,255,0.03) 0%, transparent 50%),
+      var(--bg);
+  }
+
+  header {
+    padding: 2.5rem 2rem 1.5rem;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: baseline;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+  }
+  h1 {
+    font-family: var(--mono);
+    font-size: 1.1rem;
+    font-weight: 400;
+    color: var(--accent);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .count {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+  }
+
+  .controls {
+    padding: 1rem 2rem;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    background: rgba(13,13,15,0.92);
+    backdrop-filter: blur(12px);
+    z-index: 10;
+  }
+  .search-wrap {
+    position: relative;
+    flex: 1;
+    min-width: 180px;
+    max-width: 300px;
+  }
+  .search-wrap input {
+    width: 100%;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    color: var(--text);
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    padding: 7px 12px;
+    outline: none;
+    transition: border-color .15s;
+  }
+  .search-wrap input:focus { border-color: var(--accent); }
+  .search-wrap input::placeholder { color: var(--muted); }
+
+  .cats {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .cat-btn {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 5px 10px;
+    border-radius: 3px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all .15s;
+  }
+  .cat-btn:hover { border-color: var(--border-hover); color: var(--text); }
+  .cat-btn.active { border-color: var(--accent); color: var(--accent); background: rgba(200,255,0,0.06); }
+
+  .grid-wrap { padding: 1.5rem 2rem 4rem; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 10px;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    position: relative;
+    transition: border-color .15s, background .15s;
+    animation: fadeIn .3s ease both;
+  }
+  .card:hover {
+    border-color: var(--border-hover);
+    background: var(--surface2);
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .card-top {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+  }
+  .favicon {
+    width: 16px;
+    height: 16px;
+    border-radius: 3px;
+    margin-top: 2px;
+    flex-shrink: 0;
+    object-fit: contain;
+  }
+  .favicon-fallback {
+    width: 16px;
+    height: 16px;
+    border-radius: 3px;
+    background: var(--surface2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--mono);
+    font-size: 9px;
+    color: var(--muted);
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .card-title {
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--text);
+    line-height: 1.4;
+    flex: 1;
+    word-break: break-word;
+    cursor: pointer;
+  }
+  .card-title[contenteditable="true"] {
+    outline: none;
+    border-bottom: 1px dashed rgba(200,255,0,0.4);
+    color: var(--accent);
+  }
+
+  .card-domain {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-decoration: none;
+    display: block;
+    transition: color .15s;
+  }
+  .card-domain:hover { color: var(--text); }
+
+  .tag {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 3px 7px;
+    border-radius: 2px;
+    align-self: flex-start;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: opacity .15s;
+  }
+  .tag:hover { opacity: 0.75; }
+
+  .del-btn {
+    position: absolute;
+    top: 8px; right: 8px;
+    background: transparent;
+    border: none;
+    color: var(--muted);
+    font-size: 16px;
+    cursor: pointer;
+    opacity: 0;
+    line-height: 1;
+    padding: 0;
+    transition: opacity .15s, color .15s;
+  }
+  .card:hover .del-btn { opacity: 1; }
+  .del-btn:hover { color: #ff4444; }
+
+  .add-section {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    background: rgba(13,13,15,0.95);
+    backdrop-filter: blur(12px);
+    border-top: 1px solid var(--border);
+    padding: 12px 2rem;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .add-section input, .add-section select {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    color: var(--text);
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    padding: 7px 11px;
+    outline: none;
+    transition: border-color .15s;
+  }
+  .add-section input:focus, .add-section select:focus { border-color: var(--accent); }
+  .add-section input::placeholder { color: var(--muted); }
+  #add-url { flex: 2; min-width: 160px; }
+  #add-title { flex: 1; min-width: 120px; }
+  #add-cat { min-width: 140px; }
+  .add-btn {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 7px 16px;
+    border-radius: 4px;
+    border: 1px solid var(--accent);
+    background: transparent;
+    color: var(--accent);
+    cursor: pointer;
+    transition: background .15s;
+    white-space: nowrap;
+  }
+  .add-btn:hover { background: rgba(200,255,0,0.1); }
+
+  .empty {
+    text-align: center;
+    padding: 4rem;
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+  }
+
+  .cat-change-select {
+    position: absolute;
+    bottom: 10px; right: 28px;
+    font-family: var(--mono);
+    font-size: 9px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    border-radius: 3px;
+    padding: 2px 4px;
+    opacity: 0;
+    transition: opacity .15s;
+    z-index: 2;
+    cursor: pointer;
+  }
+  .card:hover .cat-change-select { opacity: 1; }
+
+  option { background: #1c1c21; }
+
+  @media (max-width: 600px) {
+    header, .controls, .grid-wrap { padding-left: 1rem; padding-right: 1rem; }
+    .add-section { padding: 10px 1rem; }
+    #add-title { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>// links</h1>
+  <span class="count" id="count-label"></span>
+</header>
+
+<div class="controls">
+  <div class="search-wrap">
+    <input type="text" id="search" placeholder="search..." autocomplete="off" oninput="render()">
+  </div>
+  <div class="cats" id="cat-filter"></div>
+</div>
+
+<div class="grid-wrap">
+  <div class="grid" id="grid"></div>
+</div>
+
+<div class="add-section">
+  <input type="text" id="add-url" placeholder="paste url..." autocomplete="off">
+  <input type="text" id="add-title" placeholder="label (optional)">
+  <select id="add-cat"></select>
+  <button class="add-btn" onclick="addCard()">+ add</button>
+</div>
+
+<script>
+const CATS = {
+  "synth & gear":       { bg: "rgba(200,255,0,0.1)",   text: "#c8ff00", border: "rgba(200,255,0,0.25)" },
+  "music discovery":    { bg: "rgba(0,200,255,0.08)",  text: "#00c8ff", border: "rgba(0,200,255,0.2)" },
+  "krautrock & berlin": { bg: "rgba(180,100,255,0.1)", text: "#c87eff", border: "rgba(180,100,255,0.25)" },
+  "sound design":       { bg: "rgba(255,140,0,0.08)",  text: "#ff9a3c", border: "rgba(255,140,0,0.2)" },
+  "lyrics & info":      { bg: "rgba(255,210,0,0.07)",  text: "#ffd740", border: "rgba(255,210,0,0.2)" },
+  "my docs":            { bg: "rgba(255,255,255,0.05)", text: "#aaaaaa", border: "rgba(255,255,255,0.12)" },
+  "streaming":          { bg: "rgba(255,70,120,0.08)", text: "#ff4680", border: "rgba(255,70,120,0.2)" },
+  "other":              { bg: "rgba(100,100,120,0.1)",  text: "#888899", border: "rgba(100,100,120,0.2)" }
+};
+
+const DEFAULT_BOOKMARKS = [
+  {id:1,  title:"Periodic Table of Synthpop",                      url:"https://www.synthpop.co.uk/periodic-table",                                               cat:"synth & gear"},
+  {id:2,  title:"30 Greatest Synth Players – MusicRadar",          url:"https://www.musicradar.com/news/the-30-greatest-synth-players-of-all-time",               cat:"synth & gear"},
+  {id:3,  title:"Mastering the Behringer Poly D – Claude session", url:"https://claude.ai",                                                                        cat:"synth & gear"},
+  {id:4,  title:"Synth Types reference sheet",                     url:"https://docs.google.com/spreadsheets",                                                    cat:"synth & gear"},
+  {id:5,  title:"Speaker Research",                                url:"https://docs.google.com/spreadsheets",                                                    cat:"synth & gear"},
+  {id:6,  title:"Ishkur's Guide to Electronic Music",              url:"https://music.ishkur.com",                                                                 cat:"music discovery"},
+  {id:7,  title:"Every Noise at Once – proto-techno",              url:"https://everynoise.com/engenremap-prototechno.html",                                       cat:"music discovery"},
+  {id:8,  title:"Best Synthpop 1975–1983 – RYM",                   url:"https://rateyourmusic.com/charts/top/album/all-time/g:synthpop/1975-1983/",               cat:"music discovery"},
+  {id:9,  title:"50 Greatest Synth-Pop Albums of All Time",        url:"https://consequence.net/2022/08/greatest-synthpop-albums/",                               cat:"music discovery"},
+  {id:10, title:"Obscure Synthpop – RYM",                          url:"https://rateyourmusic.com",                                                                cat:"music discovery"},
+  {id:11, title:"20 Lost Synth Pop Treasures – Electrozombies",    url:"https://www.electrozombies.com/20-lost-forgotten-synth-pop-treasures/",                   cat:"music discovery"},
+  {id:12, title:"Best Coldwave 1970–1990 – RYM",                   url:"https://rateyourmusic.com/charts/top/album/all-time/g:coldwave/1970-1990/",               cat:"music discovery"},
+  {id:13, title:"Best Synthpop 21st Century – RYM",                url:"https://rateyourmusic.com/charts/top/album/21st-century/g:synthpop/",                    cat:"music discovery"},
+  {id:14, title:"80s Lush Synth Pop recs – r/synthesizers",        url:"https://www.reddit.com/r/synthesizers/comments/lush_synth_pop/",                         cat:"music discovery"},
+  {id:15, title:"Godly & Creme – Consequences site",               url:"https://www.mrblint.com",                                                                  cat:"music discovery"},
+  {id:16, title:"Mr Blint's Attic",                                url:"https://www.mrblint.com",                                                                  cat:"music discovery"},
+  {id:17, title:"Irish Rock – bands from Ireland",                 url:"https://www.last.fm/tag/irish+rock/artists",                                               cat:"music discovery"},
+  {id:18, title:"The The: Soul Mining reissue – The Guardian",     url:"https://www.theguardian.com/music/2022/oct/the-the-soul-mining",                          cat:"music discovery"},
+  {id:19, title:"Snow In Berlin – Mark Hollis / Talk Talk resource",url:"https://www.snowinberlin.com",                                                            cat:"music discovery"},
+  {id:20, title:"UK vs US Beatles albums – Reddit",                url:"https://www.reddit.com/r/beatles",                                                        cat:"music discovery"},
+  {id:21, title:"Kate Bush discography in a nutshell – Reddit",    url:"https://www.reddit.com/r/katebush",                                                       cat:"music discovery"},
+  {id:22, title:"Best Space Ambient – RYM",                        url:"https://rateyourmusic.com/charts/top/album/all-time/g:space+ambient/",                   cat:"krautrock & berlin"},
+  {id:23, title:"Berlin School / Space Ambient – RYM",             url:"https://rateyourmusic.com/charts/top/album/all-time/g:berlin+school/",                   cat:"krautrock & berlin"},
+  {id:24, title:"Old Progressive Electronic / Berlin School – RYM",url:"https://rateyourmusic.com",                                                                cat:"krautrock & berlin"},
+  {id:25, title:"KrautrockManiac – Krautrock & NDW",               url:"http://www.krautrockmaniac.com",                                                           cat:"krautrock & berlin"},
+  {id:26, title:"Krautrock Kompendium 2007 – Internet Archive",    url:"https://archive.org/details/krautrock-kompendium",                                        cat:"krautrock & berlin"},
+  {id:27, title:"Progressive Electronic RYM chart",                url:"https://rateyourmusic.com/charts/top/album/all-time/g:progressive+electronic/",          cat:"krautrock & berlin"},
+  {id:28, title:"Inception foghorn sound effect – YouTube",        url:"https://www.youtube.com",                                                                  cat:"sound design"},
+  {id:29, title:"The Sound in Every Trailer (Inception horn)",     url:"https://www.nytimes.com",                                                                  cat:"sound design"},
+  {id:30, title:"The Inception Sound EVERYWHERE – YouTube",        url:"https://www.youtube.com",                                                                  cat:"sound design"},
+  {id:31, title:"Institut für angewandte Flatulenz – YouTube",     url:"https://www.youtube.com",                                                                  cat:"sound design"},
+  {id:32, title:"Genius – Song Lyrics & Knowledge",                url:"https://genius.com",                                                                       cat:"lyrics & info"},
+  {id:33, title:"Apple Music Web Player",                          url:"https://music.apple.com",                                                                  cat:"streaming"},
+  {id:34, title:"Discogs Dashboard",                               url:"https://www.discogs.com",                                                                  cat:"my docs"},
+  {id:35, title:"Record Club",                                     url:"https://docs.google.com/document",                                                        cat:"my docs"},
+  {id:36, title:"Music WIP",                                       url:"https://docs.google.com/document",                                                        cat:"my docs"},
+  {id:37, title:"Music Notes – June 2022",                         url:"https://docs.google.com/document",                                                        cat:"my docs"},
+  {id:38, title:"The Album Years",                                 url:"https://docs.google.com/spreadsheets",                                                    cat:"my docs"},
+  {id:39, title:"2nd monitor video solutions – Reddit",            url:"https://www.reddit.com/r/nreal",                                                          cat:"other"},
+  {id:40, title:"DRM workaround – Nebula on macOS – Reddit",       url:"https://www.reddit.com/r/nreal",                                                          cat:"other"},
+];
+
+function load() {
+  try { const s = localStorage.getItem('bm_v2'); return s ? JSON.parse(s) : DEFAULT_BOOKMARKS; }
+  catch(e) { return DEFAULT_BOOKMARKS; }
+}
+function save(d) { try { localStorage.setItem('bm_v2', JSON.stringify(d)); } catch(e) {} }
+
+let bookmarks = load();
+let activeCat = 'all';
+
+function domain(url) {
+  try { return new URL(url).hostname.replace('www.',''); }
+  catch(e) { return url; }
+}
+function faviconUrl(url) {
+  try { return `https://www.google.com/s2/favicons?domain=${new URL(url).hostname}&sz=32`; }
+  catch(e) { return null; }
+}
+
+function buildCatFilter() {
+  const all = ['all', ...Object.keys(CATS)];
+  document.getElementById('cat-filter').innerHTML = all.map(c =>
+    `<button class="cat-btn${activeCat===c?' active':''}" onclick="setCat('${c}')">${c}</button>`
+  ).join('');
+
+  const sel = document.getElementById('add-cat');
+  sel.innerHTML = Object.keys(CATS).map(c =>
+    `<option value="${c}">${c}</option>`
+  ).join('');
+}
+
+function setCat(c) { activeCat = c; buildCatFilter(); render(); }
+
+function render() {
+  const q = (document.getElementById('search').value || '').toLowerCase();
+  const list = bookmarks.filter(b => {
+    const matchCat = activeCat === 'all' || b.cat === activeCat;
+    const matchQ = !q || b.title.toLowerCase().includes(q) || domain(b.url).includes(q);
+    return matchCat && matchQ;
+  });
+
+  document.getElementById('count-label').textContent =
+    `${list.length} / ${bookmarks.length} links`;
+
+  const grid = document.getElementById('grid');
+  if (!list.length) {
+    grid.innerHTML = '<div class="empty">no links found.</div>';
+    return;
+  }
+
+  grid.innerHTML = list.map((b, i) => {
+    const c = CATS[b.cat] || CATS['other'];
+    const fav = faviconUrl(b.url);
+    const favEl = fav
+      ? `<img class="favicon" src="${fav}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">`
+        + `<div class="favicon-fallback" style="display:none">${domain(b.url)[0].toUpperCase()}</div>`
+      : `<div class="favicon-fallback">${domain(b.url)[0].toUpperCase()}</div>`;
+
+    return `<div class="card" data-id="${b.id}" style="animation-delay:${i * 0.02}s">
+      <button class="del-btn" onclick="del(${b.id})" title="remove">×</button>
+      <div class="card-top">
+        ${favEl}
+        <span class="card-title" ondblclick="editTitle(this,${b.id})" title="double-click to rename">${b.title}</span>
+      </div>
+      <a href="${b.url}" class="card-domain" target="_blank" rel="noopener">${domain(b.url)}</a>
+      <div style="display:flex;align-items:center;gap:6px">
+        <span class="tag" style="background:${c.bg};color:${c.text};border-color:${c.border}" onclick="setCat('${b.cat}')">${b.cat}</span>
+      </div>
+      <select class="cat-change-select" onchange="changecat(${b.id},this.value)">
+        ${Object.keys(CATS).map(k=>`<option value="${k}"${k===b.cat?' selected':''}>${k}</option>`).join('')}
+      </select>
+    </div>`;
+  }).join('');
+}
+
+function editTitle(el, id) {
+  el.contentEditable = 'true'; el.focus();
+  const r = document.createRange(); r.selectNodeContents(el);
+  const s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+  const done = () => {
+    el.contentEditable = 'false';
+    const b = bookmarks.find(x => x.id === id);
+    if (b) { b.title = el.textContent.trim() || b.title; save(bookmarks); }
+  };
+  el.onblur = done;
+  el.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); el.blur(); } };
+}
+
+function changecat(id, cat) {
+  const b = bookmarks.find(x => x.id === id);
+  if (b) { b.cat = cat; save(bookmarks); render(); }
+}
+
+function del(id) {
+  if (!confirm('Remove this link?')) return;
+  bookmarks = bookmarks.filter(b => b.id !== id);
+  save(bookmarks); render();
+}
+
+function addCard() {
+  const urlEl = document.getElementById('add-url');
+  const titleEl = document.getElementById('add-title');
+  const catEl = document.getElementById('add-cat');
+  const url = urlEl.value.trim();
+  if (!url) return;
+  const title = titleEl.value.trim() || domain(url);
+  bookmarks.unshift({ id: Date.now(), title, url, cat: catEl.value });
+  save(bookmarks);
+  urlEl.value = ''; titleEl.value = '';
+  render();
+}
+
+document.getElementById('add-url').addEventListener('keydown', e => {
+  if (e.key === 'Enter') addCard();
+});
+
+buildCatFilter();
+render();
+</script>
+</body>
+</html>
